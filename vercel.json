@@ -1,0 +1,11 @@
+{
+  "buildCommand": "pnpm --filter @workspace/nirvana-thanka run build",
+  "outputDirectory": "artifacts/nirvana-thanka/dist/public",
+  "installCommand": "pnpm install",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

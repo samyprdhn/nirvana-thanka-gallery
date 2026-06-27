@@ -1,0 +1,40 @@
+Project: Nirvana Thanka Digital Gallery
+Role: You are an expert frontend developer with a strong eye for UI/UX and digital branding.
+
+Task: Build a responsive, modern e-commerce art gallery web application. The platform must place an absolute focus on visual artistry, allowing highly detailed artworks to stand out against a clean, immersive interface.
+
+Tech Stack: React (Vite), Tailwind CSS, and Framer Motion (for animations).
+
+1. Global Styling & Background
+
+Theme: Minimalist, high-end gallery aesthetic. White backgrounds (#FFFFFF or #FAFAFA) with crisp, dark charcoal typography (#222222).
+
+Immersive Background: Implement a fixed, full-screen background featuring a traditional Mandala design. It must be highly transparent (around 3-5% opacity) so it doesn't distract from the main art pieces. Use CSS or Framer Motion to apply a continuous, extremely slow, smooth rotation (e.g., 60 seconds per full spin) to this background mandala.
+
+2. Header & Navigation
+
+Top navigation bar with a centered, elegant logo/title: "Nirvana Thanka".
+
+Include standard e-commerce icons (Search, Account, Cart) aligned to the right.
+
+3. Filtering & Discovery Section
+
+Primary Filters: Create a clean row of dropdown menus similar to high-end galleries: "Medium", "Size", and "Price".
+
+Quick Tags: Below the dropdowns, add a horizontal row of subtle, light-grey pill buttons for quick filtering (e.g., "All Art", "Mandalas", "Wheel of Life", "Deities", "New In").
+
+4. Gallery Grid
+
+Implement a responsive CSS Grid (1 column on mobile, 2 on tablet, 4 on desktop).
+
+Artwork Cards: Each item in the grid should feature a high-resolution image of a Thangka.
+
+Hover Effect: When a user hovers over an artwork, apply a subtle CSS transition—a slight scale-up (e.g., scale-105) and a soft drop shadow to make the piece pop off the page.
+
+Metadata: Below each image, elegantly display the title of the piece, the artist/monastery (if applicable), and the price. Keep the text small and unobtrusive.
+
+5. Mock Data
+
+Create a robust JSON array of mock data to populate the gallery with at least 8-12 different Thangka and Mandala entries so the grid looks full and testable immediately. Ensure the placeholder images used are highly visual and vibrant.
+
+Execution: Please generate the complete, functional code for this single-page application, ensuring all styling is perfectly applied via Tailwind and the spinning background animation is smooth and performant.
