@@ -1,1 +1,0 @@
-- [Port detection broken for new artifacts](port-detection-workaround.md) — new artifacts can't pass health checks; serve static files from api-server on port 8080 instead.

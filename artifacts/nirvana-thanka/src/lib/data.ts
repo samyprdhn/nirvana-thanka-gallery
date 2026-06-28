@@ -24,7 +24,7 @@ export const artworks: Artwork[] = [
     price: "$3,500",
     category: "Mandalas",
     isNew: true,
-    imageUrl: "/20241222_161435.jpg"
+    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ export const artworks: Artwork[] = [
     price: "$6,200",
     category: "Buddha",
     isNew: false,
-    imageUrl: "/20250101_113212.jpg"
+    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
   },
   {
     id: 3,
@@ -50,7 +50,7 @@ export const artworks: Artwork[] = [
     price: "$1,800",
     category: "Avalokiteshvara",
     isNew: true,
-    imageUrl: "/20250101_142211.jpg"
+    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
   },
   {
     id: 4,
@@ -63,7 +63,7 @@ export const artworks: Artwork[] = [
     price: "$1,200",
     category: "Green Tara",
     isNew: false,
-    imageUrl: "/20250107_184402.jpg"
+    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
   },
   {
     id: 5,
