@@ -1,16 +1,33 @@
+import dotenv from "dotenv";
+import path from "node:path";
+import dns from "node:dns";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import * as schema from "./schema";
 
-const { Pool } = pg;
+dotenv.config({ path: path.resolve(process.cwd(), "../../.env") });
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
+try {
+  dns.setDefaultResultOrder("ipv4first");
+} catch (err) {
+  // Ignore on older Node runtimes
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle(pool, { schema });
+const { Pool } = pg;
+
+export let pool: InstanceType<typeof Pool> | null = null;
+export let db: ReturnType<typeof drizzle<typeof schema>> | null = null;
+
+if (process.env.DATABASE_URL) {
+  try {
+    pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    db = drizzle(pool, { schema });
+  } catch (err) {
+    console.warn("Could not initialize Drizzle PG connection pool:", err);
+  }
+} else {
+  console.info("DATABASE_URL not set. Running in hybrid/in-memory fallback mode.");
+}
 
 export * from "./schema";

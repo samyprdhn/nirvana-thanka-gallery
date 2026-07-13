@@ -1,20 +1,43 @@
-// Export your models here. Add one export per file
-// export * from "./posts";
-//
-// Each model/table should ideally be split into different files.
-// Each model/table should define a Drizzle table, insert schema, and types:
-//
-//   import { pgTable, text, serial } from "drizzle-orm/pg-core";
-//   import { createInsertSchema } from "drizzle-zod";
-//   import { z } from "zod/v4";
-//
-//   export const postsTable = pgTable("posts", {
-//     id: serial("id").primaryKey(),
-//     title: text("title").notNull(),
-//   });
-//
-//   export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
-//   export type InsertPost = z.infer<typeof insertPostSchema>;
-//   export type Post = typeof postsTable.$inferSelect;
+import { pgTable, text, serial, integer, boolean, timestamp, doublePrecision } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
 
-export {}
+export const usersTable = pgTable("users", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  name: text("name").notNull(),
+  isVerified: boolean("is_verified").default(false).notNull(),
+  confirmationToken: text("confirmation_token"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const cartItemsTable = pgTable("cart_items", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  productId: text("product_id").notNull(),
+  quantity: integer("quantity").default(1).notNull(),
+  price: doublePrecision("price").notNull(),
+});
+
+export const ordersTable = pgTable("orders", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  totalAmount: doublePrecision("total_amount").notNull(),
+  status: text("status").default("completed").notNull(),
+  stripeSessionId: text("stripe_session_id"),
+  itemsJson: text("items_json").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertUserSchema = createInsertSchema(usersTable).omit({ id: true, createdAt: true });
+export type InsertUser = typeof usersTable.$inferInsert;
+export type User = typeof usersTable.$inferSelect;
+
+export const insertCartItemSchema = createInsertSchema(cartItemsTable).omit({ id: true });
+export type InsertCartItem = typeof cartItemsTable.$inferInsert;
+export type CartItem = typeof cartItemsTable.$inferSelect;
+
+export const insertOrderSchema = createInsertSchema(ordersTable).omit({ id: true, createdAt: true });
+export type InsertOrder = typeof ordersTable.$inferInsert;
+export type Order = typeof ordersTable.$inferSelect;

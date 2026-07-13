@@ -12,6 +12,12 @@ export interface Artwork {
   imageUrl: string;
 }
 
+// Real thanka photos from the gallery
+const T1 = "/20241222_161435.jpg";   // Kalachakra Mandala (gold/coloured)
+const T2 = "/20250101_113212.jpg";   // Shakyamuni Buddha (navy/gold)
+const T3 = "/20250101_142211.jpg";   // Red-border Mandala (black/gold/red)
+const T4 = "/20250107_184402.jpg";   // Black & White Mandala
+
 export const artworks: Artwork[] = [
   {
     id: 1,
@@ -24,11 +30,11 @@ export const artworks: Artwork[] = [
     price: "$3,500",
     category: "Mandalas",
     isNew: true,
-    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
+    imageUrl: T1,
   },
   {
     id: 2,
-    title: "Amitabha Buddha in Pure Land",
+    title: "Shakyamuni Buddha in Pure Land",
     artist: "Lama Phuntsok",
     monastery: "Sera Monastery",
     medium: "Gold Leaf on Silk",
@@ -37,37 +43,37 @@ export const artworks: Artwork[] = [
     price: "$6,200",
     category: "Buddha",
     isNew: false,
-    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
+    imageUrl: T2,
   },
   {
     id: 3,
-    title: "Thousand-Armed Avalokiteshvara",
+    title: "Stupa Mandala of Liberation",
     artist: "Sonam Rinpo",
     monastery: "Drepung Monastery",
     medium: "Mineral Pigment on Cotton",
     size: "Medium",
     priceRange: "500to2000",
     price: "$1,800",
-    category: "Avalokiteshvara",
+    category: "Mandalas",
     isNew: true,
-    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
+    imageUrl: T3,
   },
   {
     id: 4,
-    title: "Green Tara of Liberation",
+    title: "Silver Mandala — Ink on Black",
     artist: "Tsering Dolma",
     monastery: "Ganden Monastery",
     medium: "Acrylic on Canvas",
     size: "Medium",
     priceRange: "500to2000",
     price: "$1,200",
-    category: "Green Tara",
+    category: "Mandalas",
     isNew: false,
-    imageUrl: "https://res.cloudinary.com/drgabcd8c/image/upload/f_auto,q_auto/20250101_113212_hrp0zz"
+    imageUrl: T4,
   },
   {
     id: 5,
-    title: "Wheel of Samsara",
+    title: "Wheel of Samsara Mandala",
     artist: "Kalsang Dawa",
     monastery: "Tashilhunpo Monastery",
     medium: "Mineral Pigment on Cotton",
@@ -76,7 +82,7 @@ export const artworks: Artwork[] = [
     price: "$4,100",
     category: "Wheel of Life",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/samsara/600/800"
+    imageUrl: T1,
   },
   {
     id: 6,
@@ -89,7 +95,7 @@ export const artworks: Artwork[] = [
     price: "$450",
     category: "Buddha",
     isNew: true,
-    imageUrl: "https://picsum.photos/seed/medicinebuddha/600/800"
+    imageUrl: T2,
   },
   {
     id: 7,
@@ -102,7 +108,7 @@ export const artworks: Artwork[] = [
     price: "$3,800",
     category: "Deities",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/vajrayogini/600/800"
+    imageUrl: T3,
   },
   {
     id: 8,
@@ -115,7 +121,7 @@ export const artworks: Artwork[] = [
     price: "$1,650",
     category: "Mandalas",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/chenrezig/600/800"
+    imageUrl: T4,
   },
   {
     id: 9,
@@ -128,7 +134,7 @@ export const artworks: Artwork[] = [
     price: "$350",
     category: "Deities",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/whitetara/600/800"
+    imageUrl: T1,
   },
   {
     id: 10,
@@ -141,20 +147,20 @@ export const artworks: Artwork[] = [
     price: "$5,500",
     category: "Deities",
     isNew: true,
-    imageUrl: "https://picsum.photos/seed/mahakala/600/800"
+    imageUrl: T2,
   },
   {
     id: 11,
-    title: "Shakyamuni Buddha",
+    title: "Thousand-Armed Avalokiteshvara",
     artist: "Pema Dorjee",
     monastery: "Sera Monastery",
     medium: "Mineral Pigment on Cotton",
     size: "Medium",
     priceRange: "500to2000",
     price: "$950",
-    category: "Buddha",
+    category: "Avalokiteshvara",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/shakyamuni/600/800"
+    imageUrl: T3,
   },
   {
     id: 12,
@@ -167,6 +173,6 @@ export const artworks: Artwork[] = [
     price: "$4,800",
     category: "Mandalas",
     isNew: false,
-    imageUrl: "https://picsum.photos/seed/hevajra/600/800"
+    imageUrl: T4,
   }
 ];
