@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&family=Noto+Sans+Tibetan:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -135,6 +135,18 @@
 .animate-fade-in         { animation: fade-in 0.3s ease-out forwards; }
 .animate-slide-in-right  { animation: slide-in-right 0.35s cubic-bezier(0.32,0.72,0,1) forwards; }
 .animate-slide-in-up     { animation: slide-in-up 0.4s ease-out forwards; }
+
+/* ── TIBETAN MANTRA ANIMATIONS ── */
+@keyframes mantra-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes mantra-spin-reverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.animate-mantra-spin         { animation: mantra-spin 36s linear infinite; }
+.animate-mantra-spin-reverse { animation: mantra-spin-reverse 28s linear infinite; }
 
 /* Stagger helpers */
 .stagger-1 { animation-delay: 0.05s; }

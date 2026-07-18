@@ -121,6 +121,64 @@ export function HeroMandala({ className = "" }: { className?: string }) {
       <Ring r={10} strokeWidth={0.25} />
       <Dots n={16} r={11} dotR={0.4} />
 
+      {/* ─── TIBETAN MANTRA — OM MANI PADME HUM (inner ring) ─── */}
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0"
+          to="360"
+          dur="35s"
+          repeatCount="indefinite"
+        />
+        <defs>
+          <path
+            id="bg-mantra-inner"
+            d="M 0,-20 A 20,20 0 1,1 0,20 A 20,20 0 1,1 0,-20"
+            fill="none"
+          />
+        </defs>
+        <text
+          fill="currentColor"
+          fontSize="4.5"
+          fontFamily="'Noto Sans Tibetan', serif"
+          opacity="0.7"
+        >
+          <textPath href="#bg-mantra-inner" startOffset="0%" textLength={2 * Math.PI * 20 * 0.98} lengthAdjust="spacing">
+            {Array(1).fill(["ༀ", "མ", "ཎི", "པ", "དྨེ", "ཧཱུྃ"].join(" ")).join(" • ")}
+          </textPath>
+        </text>
+      </g>
+
+      {/* ─── TIBETAN MANTRA — OM MANI PADME HUM (outer ring) ─── */}
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0"
+          to="-360"
+          dur="50s"
+          repeatCount="indefinite"
+        />
+        <defs>
+          <path
+            id="bg-mantra-outer"
+            d="M 0,-55 A 55,55 0 1,1 0,55 A 55,55 0 1,1 0,-55"
+            fill="none"
+          />
+        </defs>
+        <text
+          fill="currentColor"
+          fontSize="5.5"
+          fontFamily="'Noto Sans Tibetan', serif"
+          opacity="0.55"
+        >
+          <textPath href="#bg-mantra-outer" startOffset="0%" textLength={2 * Math.PI * 55 * 0.98} lengthAdjust="spacing">
+            {Array(2).fill(["ༀ", "མ", "ཎི", "པ", "དྨེ", "ཧཱུྃ"].join(" ")).join(" • ")}
+          </textPath>
+        </text>
+      </g>
+
       {/* ─── INNER STAR (8-pointed) ─── */}
       <Radial
         n={8}

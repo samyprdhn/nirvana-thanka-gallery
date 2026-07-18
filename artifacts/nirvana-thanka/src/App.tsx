@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { BackgroundMandala, HeroMandala } from "@/components/BackgroundMandala";
+import { TibetanMantraRing } from "@/components/SpinningNirvana";
 import { artworks } from "@/lib/data";
 import { Search, User, ShoppingBag, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -170,6 +171,11 @@ export default function App() {
           {/* Outermost large pulse ring */}
           <div className="absolute w-[78vmin] h-[78vmin] rounded-full border border-border/30 animate-pulse-ring pointer-events-none" />
           <div className="absolute w-[68vmin] h-[68vmin] rounded-full border border-border/25 animate-pulse-ring pointer-events-none" style={{ animationDelay: "2s" }} />
+
+          {/* ── Tibetan Mantra Ring — ABSOLUTE OUTERMOST ── */}
+          <div className="absolute w-[72vmin] h-[72vmin] animate-mantra-spin pointer-events-none opacity-[0.8]">
+            <TibetanMantraRing className="w-full h-full text-primary" radius={85 } repeats={4} fontSize={5.5} />
+          </div>
 
           {/* Layer 1 — slowest, outermost ring spin */}
           <div className="absolute w-[62vmin] h-[62vmin] animate-spin-slow pointer-events-none opacity-[0.12]">
