@@ -157,6 +157,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
+
       <main className="flex-1 pt-14 flex flex-col">
         {/* ── HERO ── */}
         <section className="relative flex items-center justify-center overflow-hidden bg-background" style={{ minHeight: "88vh" }}>
@@ -193,31 +194,22 @@ export default function App() {
           {/* Center golden dot */}
           <div className="absolute w-3 h-3 rounded-full bg-primary/60 shadow-[0_0_20px_6px_hsl(36,55%,38%,0.15)] pointer-events-none" />
 
-          {/* Hero Text — floats gently above the mandala */}
-          <div className="relative z-10 text-center px-6 animate-hero-float select-none">
-            <div className="text-[10px] uppercase tracking-[0.42em] text-primary/80 mb-4 font-sans">
+
+          {/* Subtitle placed above the spinning mandala */}
+          <div className="absolute top-8 sm:top-2 md:top-6 left-0 right-0 z-10 flex items-center justify-center pointer-events-none select-none">
+            <div className="text-[10px] uppercase tracking-[0.42em] text-primary/80 font-sans">
               Sacred · Himalayan · Art
             </div>
-            <h2 className="font-serif font-semibold leading-[0.95] text-foreground mb-5"
-              style={{ fontSize: "clamp(2.4rem, 7vw, 5.2rem)", letterSpacing: "0.04em" }}>
-              Nirvana<br />
-              <span className="italic font-light">Thanka</span>
-            </h2>
-            <p className="font-serif italic text-muted-foreground mb-8 text-[15px] md:text-[17px] leading-relaxed">
-              Hand-painted masterpieces by consecrated<br className="hidden sm:block" /> Himalayan monastic artists
-            </p>
+          </div>
+
+          {/* Hero Text — floats gently above the center of the mandala */}
+          <div className="relative z-10 text-center px-6 animate-hero-float select-none">
             {/* Divider ornament */}
             <div className="flex items-center justify-center gap-3 mb-8">
               <div className="h-px w-10 bg-border" />
               <div className="w-1.5 h-1.5 rounded-full bg-primary/60" />
               <div className="h-px w-10 bg-border" />
             </div>
-            <a
-              href="#gallery"
-              className="inline-block font-sans text-[11px] uppercase tracking-[0.22em] text-foreground/70 hover:text-foreground border border-border hover:border-foreground/40 px-8 py-3 rounded-sm transition-all duration-300 hover:shadow-sm"
-            >
-              Explore Collection
-            </a>
           </div>
         </section>
 
